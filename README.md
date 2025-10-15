@@ -2,7 +2,7 @@
 
 ## Project Overview
 This is a **full-stack e-commerce application** built with **Flask**, featuring:  
-- **Back-End API** (Flask REST endpoints, runs on port **5000**)  
+- **Back-End API** (Flask REST endpoints + SQLite3 DB, runs on port **5000**)  
 - **Front-End** (Flask + Jinja2 + Native JS, runs on port **5050**)  
 
 Users can sign up, log in, edit their profile, browse products, and manage a shopping cart with session-based authentication.
