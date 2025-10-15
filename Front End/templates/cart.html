@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block title %}Your Cart{% endblock %}
+
+{% block content %}
+<div class="cart-page py-5">
+  <div class="container">
+    <h1 class="text-center mb-5 fw-bold text-dark">🛒 Your Shopping Cart</h1>
+
+    <div id="cart-container" class="row g-4 justify-content-start">
+      <!-- Cart items -->
+    </div>
+
+    <div id="cart-summary" class="text-center mt-5 d-none">
+      <h4 class="fw-semibold mb-3 text-dark">
+        Total: $<span id="total-price">0.00</span>
+      </h4>
+      <button id="clear-cart" class="btn btn-danger rounded-pill px-5 py-3 fw-bold">
+        Clear Cart
+      </button>
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/cart.css') }}">
+<script src="{{ url_for('static', filename='js/cart.js') }}"></script>
+{% endblock %}

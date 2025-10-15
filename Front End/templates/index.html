@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block title %}Home{% endblock %}
+
+
+{% block extra_css %}
+
+{% endblock %}
+
+{% block content %}
+<section class="d-flex flex-column justify-content-start align-items-center text-center"
+        style="min-height: 80vh; background: linear-gradient(135deg, #6c757d, #495057); color: white;">
+
+        <!-- Site Name -->
+        <h1 class="display-2 fw-bold animate__animated animate__fadeInDown mb-4 site-name"
+            style="animation-duration: 1s; margin-top: 10rem;">
+            MyShop
+        </h1>
+
+        <!-- Description -->
+        <p class="lead mb-5 mt-3 animate__animated animate__fadeInUp description"
+            style="animation-duration: 1.2s; max-width: 600px;">
+            Your one-stop shop for quality products with fast delivery and excellent service.
+        </p>
+
+        <!-- Buttons -->
+        <div class="d-flex gap-3 animate__animated animate__zoomIn" style="animation-duration: 1.5s;">
+            <button class="btn btn-gradient-outline btn-lg fw-semibold" onclick="window.location.href='/signuppage'">
+                Sign Up
+            </button>
+            <button class="btn btn-gradient btn-lg fw-semibold" onclick="window.location.href='/loginpage'">
+                Log In
+            </button>
+        </div>
+    </section>
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+{% endblock %}

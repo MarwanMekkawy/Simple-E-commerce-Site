@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+
+{% block title %}User Profile{% endblock %}
+
+{% block content %}
+<div class="container-fluid bg-secondary-subtle d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+  <section class="container my-5" style="max-width: 600px;">
+    <h2 class="text-center mb-4">User Profile</h2>
+
+    <!-- Update Username -->
+    <div class="card mb-4 p-4 shadow-sm">
+      <h5 class="mb-3">Change Username</h5>
+      <input type="text" class="form-control mb-2" id="new-username" placeholder="New Username">
+      <input type="password" class="form-control mb-2" id="username-password" placeholder="Your Password">
+      <div id="username-msg" class="fw-semibold mb-2"></div>
+      <button id="update-username-btn" class="btn btn-primary w-100">Update Username</button>
+    </div>
+
+    <!-- Update Email -->
+    <div class="card mb-4 p-4 shadow-sm">
+      <h5 class="mb-3">Change Email</h5>
+      <input type="email" class="form-control mb-2" id="new-email" placeholder="New Email">
+      <input type="password" class="form-control mb-2" id="email-password" placeholder="Your Password">
+      <div id="email-msg" class="fw-semibold mb-2"></div>
+      <button id="update-email-btn" class="btn btn-primary w-100">Update Email</button>
+    </div>
+
+    <!-- Update Password -->
+    <div class="card mb-4 p-4 shadow-sm">
+      <h5 class="mb-3">Change Password</h5>
+      <input type="password" class="form-control mb-2" id="old-password" placeholder="Old Password">
+      <input type="password" class="form-control mb-2" id="new-password" placeholder="New Password">
+      <input type="password" class="form-control mb-2" id="confirm-password" placeholder="Confirm New Password">
+      <div id="password-msg" class="fw-semibold mb-2"></div>
+      <button id="update-password-btn" class="btn btn-primary w-100">Update Password</button>
+    </div>
+
+    <!-- Delete Account -->
+    <div class="card mb-4 p-4 shadow-sm text-center">
+      <h5 class="mb-3 text-danger">Delete Account</h5>
+      <button class="btn btn-outline-danger w-100" onclick="window.location.href='/deletepage'">Delete My Account</button>
+    </div>
+  </section>
+</div>
+
+<script src="{{ url_for('static', filename='js/user.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,34 @@
+.site-name{
+margin-top: 8rem !important;
+margin-bottom: 5rem !important;
+}
+.btn-gradient {
+background: linear-gradient(90deg, #0d6efd, #6610f2);
+color: white;
+border: none;
+width: 150px;
+transition: all 0.3s ease;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn-gradient:hover {
+transform: scale(1.1);
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.btn-gradient-outline {
+background: transparent;
+border: 2px solid white;
+color: white;
+width: 150px;
+margin-right: 4rem;
+transition: all 0.3s ease;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn-gradient-outline:hover {
+background: white;
+color: #495057;
+transform: scale(1.1);
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}

@@ -1,0 +1,4 @@
+Flask
+Flask-Session
+Werkzeug
+Flask-Cors

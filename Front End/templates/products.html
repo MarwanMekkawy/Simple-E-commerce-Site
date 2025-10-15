@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+
+{% block title %}All Products{% endblock %}
+
+{% block content %}
+<div class="container my-5" style="min-height: 80vh;">
+  <!-- Header -->
+  <h1 class="mb-5 text-center fw-bold text-light">All Products</h1>
+
+  <!-- Results Container -->
+  <div id="products-container" class="row g-4 justify-content-start"></div>
+</div>
+
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/products.css') }}">
+<script src="{{ url_for('static', filename='js/products.js') }}"></script>
+{% endblock %}
