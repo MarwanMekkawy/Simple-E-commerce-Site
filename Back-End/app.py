@@ -6,7 +6,6 @@ from flask_session import Session
 from werkzeug.security import check_password_hash, generate_password_hash
 from flask_cors import CORS
 
-
 # Configure application
 app = Flask(__name__)
 
@@ -38,7 +37,6 @@ def check():
         return jsonify({"logged_in": True, "user_id": session["user_id"],"user_name":session["username"]}), 200
 
     return jsonify({"logged_in": False, "message": "User not logged in"}), 200
-
 
 # signup endpoint #
 @app.route("/signup", methods=["POST"])
@@ -189,8 +187,15 @@ def edit_email():
     new_email = request.json.get("new_email")
     password = request.json.get("password")
 
+    # Regex #
+    email_pattern = r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"
+
+
     if not all([new_email, password]):
         return jsonify({"message": "all fields are required"}), 400
+
+    if not re.match(email_pattern, new_email):
+        return jsonify({"email": "Invalid email format"})
 
     conn = open_db_connection()
     cursor = conn.cursor()
@@ -225,8 +230,17 @@ def edit_password():
     new_password = request.json.get("new_password")
     confirm_password = request.json.get("confirm_password")
 
+    # Regex #
+    password_pattern = r"^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+
     if not all([old_password, new_password, confirm_password]):
         return jsonify({"message": "all fields are required"}), 400
+
+    if len(new_password) < 8:
+        return jsonify({"message": "Password must be at least 8 characters"}),400
+
+    if not re.match(password_pattern, new_password):
+        return jsonify({"message": "Password must contain [upper, lower, digit, and special symbol]"}), 400
 
     conn = open_db_connection()
     cursor = conn.cursor()
