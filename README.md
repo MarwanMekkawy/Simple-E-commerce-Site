@@ -1,5 +1,12 @@
 # Flask E-Commerce Project
 
+---
+
+## 🎥 Video Demo
+[Movies Streaming Site Demo](https://drive.google.com/file/d/1S395W7m6CiTr-jaPTDqZbf_gD_QOy0KH/view?usp=drive_link)
+
+---
+
 ## Project Overview
 This is a **full-stack e-commerce application** built with **Flask**, featuring:  
 - **Back-End API** (Flask REST endpoints + SQLite3 DB, runs on port **5000**)  
